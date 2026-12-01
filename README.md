@@ -10,7 +10,7 @@ Logic Cells: 701 out of 5280 used (13%)
 
 Block RAM: 6 out of 30 blocks used (20%)
 
-Maximum Frequency: 49.54 to 53.70 MHz in the 12 MHz domain, 46.84 to 50.34 MHz in the 22.5 MHz domain, across 5 placement seeds
+Maximum Frequency: 60 MHz for both read and write domains
 
 Clock Source: 12 MHz external oscillator, 22.5 MHz from the PLL
 
