@@ -1,36 +1,23 @@
 # Audio Stream
 
-A CDC FIFO audio streaming design from CSE 225 at UCSC. Audio from the Digilent I2S2 PMOD crosses between the I2S clock domain and the 12 MHz system domain through two asynchronous FIFOs and is played back out.
+Audio streaming design for CSE 225 at UCSC. Audio from the Digilent I2S2 PMOD crosses between the I2S clock domain and the system clock domain through two asynchronous FIFOs, then plays back out.
 
 ## Project Specifications
 
-Target Device: Lattice iCE40 UP5K (iCEBreaker)
+Target device: Lattice iCE40UP5K (iCEBreaker), SG48 package
 
-Logic Cells: 701 out of 5280 used (13%)
+Logic cells: 701 of 5280 (13%)
 
-Block RAM: 6 out of 30 blocks used (20%)
+Block RAM: 6 of 30 (20%)
 
-Maximum Frequency: 60 MHz for both read and write domains
+Post-route Fmax (nextpnr): 60.6 MHz write domain, 60.7 MHz read domain.
 
-Clock Source: 12 MHz external oscillator, 22.5 MHz from the PLL
+Clock source: 12 MHz oscillator, PLL output at 22.5 MHz
 
-Standalone `fifo_async` (8 bit, 16 deep): 72 logic cells, 1 block RAM, 61.28 to 63.76 MHz on each clock
+## Critical Path
 
-## Critical Path Analysis
-
-In each FIFO the critical path ends at the Gray pointer register: the binary pointer increments, converts to Gray code, and is compared against the synchronized pointer from the other domain for the full or empty flag.
-
-## Design Features
-
-Asynchronous FIFO with Gray coded read and write pointers
-
-Two flop synchronizers for each pointer crossing
-
-Full and empty flags from Gray pointer comparison
-
-Dual clock 1R1W block RAM with registered read
-
-Valid/ready handshake on both sides of each FIFO
+rd_ptr_l -> Gray conversion LUT -> LUT -> ready_i LUT -> rd_addr LUT -> rd_ptr_l
+rd_to_wr.sync_q2 -> ready_o LUT -> ready_o LUT -> ready_o LUT -> ready_o pin -> valid_i LUT -> wr_ptr enable
 
 ## Build
 
