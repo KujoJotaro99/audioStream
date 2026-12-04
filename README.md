@@ -17,6 +17,7 @@ Clock source: 12 MHz oscillator, PLL output at 22.5 MHz
 ## Critical Path
 
 rd_ptr_l -> Gray conversion LUT -> LUT -> ready_i LUT -> rd_addr LUT -> rd_ptr_l
+
 rd_to_wr.sync_q2 -> ready_o LUT -> ready_o LUT -> ready_o LUT -> ready_o pin -> valid_i LUT -> wr_ptr enable
 
 ## Build
